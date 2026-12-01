@@ -62,6 +62,7 @@ asobe-portal-site/
         ├── cover-print-manual.png # カバー画像：プリントマニュアル
         ├── cover-inventory.png    # カバー画像：在庫管理
         ├── cover-packing.png      # カバー画像：封入・納品管理
+        ├── cover-attendance.png   # カバー画像：上土出席体調管理
         └── cover-kiiya.png        # カバー画像：KIIYA 見落としチェッカー
 ```
 
