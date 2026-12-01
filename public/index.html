@@ -90,8 +90,8 @@
             日々の仕事へ。
           </h1>
           <p class="hero__lead">
-            シルクスクリーン制作、asobe総合の在庫・封入管理、清掃点検まで。<br class="br-desktop" />
-            移行済みの全 5 サイトへひとつの場所からアクセスできます。
+            シルクスクリーン制作、asobe総合の在庫・封入・出席体調管理、清掃点検まで。<br class="br-desktop" />
+            移行済みの全 6 サイトへひとつの場所からアクセスできます。
           </p>
 
           <div class="hero__quick" role="navigation" aria-label="クイックジャンプ">
@@ -103,7 +103,7 @@
             <a href="#asobe-general" class="quick-pill">
               <span class="quick-pill__index">02</span>
               <span class="quick-pill__name">asobe総合</span>
-              <span class="quick-pill__count">2 サイト</span>
+              <span class="quick-pill__count">3 サイト</span>
             </a>
             <a href="#cleaning" class="quick-pill">
               <span class="quick-pill__index">03</span>
@@ -236,12 +236,12 @@
             </div>
             <h2 class="category-section__title">asobe総合</h2>
             <p class="category-section__desc">
-              森の循環のように、資材の流れと出荷を滞りなく。<br class="br-desktop" />
-              日々の在庫確認から封入・納品管理までを一元的にサポートします。
+              森の循環のように、資材の流れと日々の見守りを滞りなく。<br class="br-desktop" />
+              在庫確認・封入納品から上土の出席・体調管理までを一元的にサポートします。
             </p>
           </header>
 
-          <div class="card-grid card-grid--two">
+          <div class="card-grid card-grid--three">
             <a
               class="portal-card portal-card--forest reveal-item"
               href="https://asobe-inventory-site.asobe.workers.dev"
@@ -320,6 +320,53 @@
                 </div>
                 <div class="portal-card__foot">
                   <span class="portal-card__host">asobe-packing-delivery.asobe.workers.dev</span>
+                  <span class="portal-card__arrow" aria-hidden="true">
+                    開く
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <a
+              class="portal-card portal-card--forest reveal-item"
+              href="https://uedo-attendance-health.asobe.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-card__glow" aria-hidden="true"></div>
+              <figure class="portal-card__cover portal-card__cover--attendance" aria-hidden="true">
+                <div class="attendance-preview">
+                  <span class="attendance-preview__kicker">ATTENDANCE &amp; HEALTH</span>
+                  <strong class="attendance-preview__title">上土 出席・体調管理</strong>
+                  <div class="attendance-preview__chips">
+                    <span>通所予定</span>
+                    <span>毎日の体調</span>
+                    <span>共有ボード</span>
+                  </div>
+                </div>
+              </figure>
+              <div class="portal-card__content">
+                <div class="portal-card__top">
+                  <span class="portal-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M8 3.5V6.5M16 3.5V6.5M4 9.5H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M8.5 14.5L10.8 16.8L15.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="portal-card__tag">通所予定・体調記録</span>
+                </div>
+                <div class="portal-card__body">
+                  <h3 class="portal-card__title">上土出席体調管理</h3>
+                  <p class="portal-card__desc">
+                    上土拠点の通所予定と毎日の体調を記録・確認し、スタッフ間で共有します。
+                  </p>
+                </div>
+                <div class="portal-card__foot">
+                  <span class="portal-card__host">uedo-attendance-health.asobe.workers.dev</span>
                   <span class="portal-card__arrow" aria-hidden="true">
                     開く
                     <svg viewBox="0 0 20 20" fill="none">
@@ -408,6 +455,7 @@
           <a href="https://asobe-silk-screen-manual.asobe.workers.dev" target="_blank" rel="noopener noreferrer">プリントマニュアル</a>
           <a href="https://asobe-inventory-site.asobe.workers.dev" target="_blank" rel="noopener noreferrer">在庫管理</a>
           <a href="https://asobe-packing-delivery.asobe.workers.dev" target="_blank" rel="noopener noreferrer">封入・納品管理</a>
+          <a href="https://uedo-attendance-health.asobe.workers.dev/" target="_blank" rel="noopener noreferrer">上土出席体調管理</a>
           <a href="https://kiiya-cleaning-checker.asobe.workers.dev" target="_blank" rel="noopener noreferrer">KIIYA 見落としチェッカー</a>
         </div>
         <div class="site-footer__bottom">

@@ -520,6 +520,10 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.card-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .card-grid--featured {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -623,6 +627,65 @@ a {
 .portal-card__cover--packing img {
   object-fit: cover;
   object-position: center top;
+}
+
+.portal-card__cover--attendance {
+  background: linear-gradient(145deg, #f3f8f4 0%, #e4f0e8 55%, #eef5f2 100%);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.attendance-preview {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(31, 88, 63, 0.14);
+  box-shadow: 0 8px 22px rgba(20, 56, 42, 0.08);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  color: #16372b;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portal-card:hover .attendance-preview,
+.portal-card:focus-visible .attendance-preview {
+  transform: scale(1.03);
+}
+
+.attendance-preview__kicker {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #2f7257;
+}
+
+.attendance-preview__title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #132d24;
+}
+
+.attendance-preview__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.attendance-preview__chips span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(47, 114, 87, 0.1);
+  color: #21543f;
 }
 
 .portal-card__cover--kiiya {
@@ -1075,8 +1138,15 @@ html[data-scroll-fallback="true"] .reveal-item.is-visible {
    Responsive & Reduced Motion
    ========================================================================== */
 
+@media (max-width: 980px) {
+  .card-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
-  .card-grid--two {
+  .card-grid--two,
+  .card-grid--three {
     grid-template-columns: 1fr;
   }
 

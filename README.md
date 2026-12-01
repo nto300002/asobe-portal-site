@@ -1,6 +1,6 @@
 # asoBe Portal — 業務ポータル
 
-asoBe の業務アプリケーション 5 サイトをカテゴリ別にまとめた、**認証・API・DB を持たない純粋な静的リンク集ポータル**です。
+asoBe の業務アプリケーション 6 サイトをカテゴリ別にまとめた、**認証・API・DB を持たない純粋な静的リンク集ポータル**です。
 
 - **本番 URL**: https://asobe-portal.asobe.workers.dev
 - **移行計画正本**: [asobe-cloudflare-migration-plan](https://github.com/nto300002/asobe-cloudflare-migration-plan)
@@ -9,7 +9,7 @@ asoBe の業務アプリケーション 5 サイトをカテゴリ別にまと�
 
 ## 1. サイトの内容・掲載アプリ一覧
 
-トップヒーローのカテゴリピル、上部固定ナビゲーション、右側ドットナビゲーション、およびフッターから 3 カテゴリ・全 5 つの業務サイトへ遷移できます（各リンクは `target="_blank" rel="noopener noreferrer"` で新規タブ起動）。
+トップヒーローのカテゴリピル、上部固定ナビゲーション、右側ドットナビゲーション、およびフッターから 3 カテゴリ・全 6 つの業務サイトへ遷移できます（各リンクは `target="_blank" rel="noopener noreferrer"` で新規タブ起動）。
 
 | カテゴリ | サイト名 | 概要 | 移行先 URL | ソースリポジトリ |
 | --- | --- | --- | --- | --- |
@@ -17,6 +17,7 @@ asoBe の業務アプリケーション 5 サイトをカテゴリ別にまと�
 | **01 シルクスクリーン** | プリントマニュアル | 印刷工程ごとの写真付きマニュアル確認、スタッフの習得状況・スキルチェック記録 | https://asobe-silk-screen-manual.asobe.workers.dev | [asobe-silk-screen-manual-site](https://github.com/nto300002/asobe-silk-screen-manual-site) |
 | **02 asobe総合** | 在庫管理 | シルク・各拠点の資材やボディの現在庫記録、不足申請、印刷用在庫一覧 PDF 出力 | https://asobe-inventory-site.asobe.workers.dev | [asobe-inventory-site](https://github.com/nto300002/asobe-inventory-site) |
 | **02 asobe総合** | 封入・納品管理 | 封入作業の進捗確認、数量チェック、納品スケジュールのチーム共有 | https://asobe-packing-delivery.asobe.workers.dev | [asobe-packing-delivery-site](https://github.com/nto300002/asobe-packing-delivery-site) |
+| **02 asobe総合** | 上土出席体調管理 | 上土拠点の通所予定と毎日の体調を記録・確認し、スタッフ間で共有 | https://uedo-attendance-health.asobe.workers.dev/ | [uedo-attendance-health](https://github.com/nto300002/uedo-attendance-health) |
 | **03 清掃** | KIIYA 見落としチェッカー | 清掃手順に沿ったチェック項目・写真確認による見落とし防止 | https://kiiya-cleaning-checker.asobe.workers.dev | [kiiya-cleaning-checker-site](https://github.com/nto300002/kiiya-cleaning-checker-site) |
 
 ---
@@ -24,7 +25,7 @@ asoBe の業務アプリケーション 5 サイトをカテゴリ別にまと�
 ## 2. 設計方針（独立性・セキュリティ）
 
 - **純粋な静的リンク集**: 本ポータル自体はログイン機能・API・データベース（D1）・オブジェクトストレージ（R2）・Cookie を一切持ちません。
-- **5 アプリの完全独立を維持**: 各業務アプリは個別の Cloudflare Worker、個別 Google OIDC クライアント、個別セッション Cookie、個別 D1 / R2 で運用されており、ポータル経由で認証状態やデータを共有することはありません。
+- **各アプリの完全独立を維持**: 各業務アプリは個別の Cloudflare Worker、個別 Google OIDC クライアント、個別セッション Cookie、個別 D1 / R2 で運用されており、ポータル経由で認証状態やデータを共有することはありません。
 - **秘密情報なし**: 公開静的アセットと公開 URL リンクのみで構成されているため、Public リポジトリとして安全に管理できます。
 
 ---
@@ -50,7 +51,7 @@ asobe-portal-site/
 ├── wrangler.jsonc                 # Cloudflare Workers Static Assets 設定
 ├── .gitignore
 └── public/
-    ├── index.html                 # ポータル本体（3 カテゴリ・5 サイト）
+    ├── index.html                 # ポータル本体（3 カテゴリ・6 サイト）
     ├── styles.css                 # レイアウト・スクロール連動アニメーション
     ├── script.js                  # Scroll-Driven Animations フォールバック & ナビ連動
     └── assets/
