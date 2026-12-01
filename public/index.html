@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>asoBe Portal — 業務ポータル</title>
+    <meta
+      name="description"
+      content="asoBe の業務アプリ（シルクスクリーン・asobe総合・清掃）をまとめたポータルサイトです。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Fixed multi-layer nature backdrop driven by CSS Scroll-Driven Animations -->
+    <div class="nature-stage" aria-hidden="true">
+      <div class="bg-layer bg-layer--morning"></div>
+      <div class="bg-layer bg-layer--forest"></div>
+      <div class="bg-layer bg-layer--lake"></div>
+      <div class="sunbeam-veil"></div>
+      <div class="mist-veil"></div>
+      <div class="vignette-veil"></div>
+    </div>
+
+    <!-- Top header with scroll-linked glass effect & progress bar -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="#top" class="brand" aria-label="asoBe Portal トップへ">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path
+                d="M14 3.5C9.2 7.2 6 12.1 6 17.1C6 21.3 9.4 24.5 14 24.5C18.6 24.5 22 21.3 22 17.1C22 12.1 18.8 7.2 14 3.5Z"
+                stroke="currentColor"
+                stroke-width="1.4"
+              />
+              <path
+                d="M14 7.5V24.5M14 13.5L18.2 10.6M14 17.5L9.8 14.6"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <strong>asoBe</strong>
+            <small>Portal</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="カテゴリナビゲーション">
+          <a href="#silk-screen" class="site-nav__link" data-nav="silk-screen">シルクスクリーン</a>
+          <a href="#asobe-general" class="site-nav__link" data-nav="asobe-general">asobe総合</a>
+          <a href="#cleaning" class="site-nav__link" data-nav="cleaning">清掃</a>
+        </nav>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <!-- Floating vertical scene rail (desktop) -->
+    <aside class="scene-rail" aria-label="セクション移動">
+      <a href="#top" class="scene-rail__dot is-active" data-rail="top">
+        <span class="scene-rail__label">Top</span>
+      </a>
+      <a href="#silk-screen" class="scene-rail__dot" data-rail="silk-screen">
+        <span class="scene-rail__label">シルクスクリーン</span>
+      </a>
+      <a href="#asobe-general" class="scene-rail__dot" data-rail="asobe-general">
+        <span class="scene-rail__label">asobe総合</span>
+      </a>
+      <a href="#cleaning" class="scene-rail__dot" data-rail="cleaning">
+        <span class="scene-rail__label">清掃</span>
+      </a>
+    </aside>
+
+    <main id="top">
+      <!-- Hero section -->
+      <section class="hero" data-section="top">
+        <div class="hero__inner">
+          <p class="hero__eyebrow">
+            <span class="hero__eyebrow-line" aria-hidden="true"></span>
+            ASOBE WORKSPACE PORTAL
+          </p>
+          <h1 class="hero__title">
+            静かな自然とともに、<br />
+            日々の仕事へ。
+          </h1>
+          <p class="hero__lead">
+            シルクスクリーン制作、asobe総合の在庫・封入管理、清掃点検まで。<br class="br-desktop" />
+            移行済みの全 5 サイトへひとつの場所からアクセスできます。
+          </p>
+
+          <div class="hero__quick" role="navigation" aria-label="クイックジャンプ">
+            <a href="#silk-screen" class="quick-pill">
+              <span class="quick-pill__index">01</span>
+              <span class="quick-pill__name">シルクスクリーン</span>
+              <span class="quick-pill__count">2 サイト</span>
+            </a>
+            <a href="#asobe-general" class="quick-pill">
+              <span class="quick-pill__index">02</span>
+              <span class="quick-pill__name">asobe総合</span>
+              <span class="quick-pill__count">2 サイト</span>
+            </a>
+            <a href="#cleaning" class="quick-pill">
+              <span class="quick-pill__index">03</span>
+              <span class="quick-pill__name">清掃</span>
+              <span class="quick-pill__count">1 サイト</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#silk-screen" class="scroll-cue" aria-label="下へスクロール">
+          <span class="scroll-cue__text">Scroll</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <!-- Category 01: Silk Screen -->
+      <section id="silk-screen" class="category-section" data-section="silk-screen">
+        <div class="container">
+          <header class="category-section__head reveal-item">
+            <div class="category-section__meta">
+              <span class="category-section__num">01</span>
+              <span class="category-section__en">Silk Screen Studio</span>
+              <span class="scene-divider__line" aria-hidden="true"></span>
+            </div>
+            <h2 class="category-section__title">シルクスクリーン</h2>
+            <p class="category-section__desc">
+              朝霧の澄んだ空気のように、制作の流れを整える。<br class="br-desktop" />
+              オーダー管理・見積作成から印刷手順の確認までをまとめています。
+            </p>
+          </header>
+
+          <div class="card-grid card-grid--two">
+            <a
+              class="portal-card portal-card--dawn reveal-item"
+              href="https://asobe-print-order.asobe.workers.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-card__glow" aria-hidden="true"></div>
+              <figure class="portal-card__cover portal-card__cover--print-order">
+                <img
+                  src="./assets/cover-print-order.png"
+                  alt="プリントオーダーの画面プレビュー"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="portal-card__content">
+                <div class="portal-card__top">
+                  <span class="portal-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="4" y="4" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M8 9.5H16M8 13.5H13.5M8 17H11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="portal-card__tag">受注・見積・工程</span>
+                </div>
+                <div class="portal-card__body">
+                  <h3 class="portal-card__title">プリントオーダー</h3>
+                  <p class="portal-card__desc">
+                    シルクスクリーン案件のオーダー登録、見積単価・ボディ設定、作業時間の計測セッションを管理します。
+                  </p>
+                </div>
+                <div class="portal-card__foot">
+                  <span class="portal-card__host">asobe-print-order.asobe.workers.dev</span>
+                  <span class="portal-card__arrow" aria-hidden="true">
+                    開く
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <a
+              class="portal-card portal-card--dawn reveal-item"
+              href="https://asobe-silk-screen-manual.asobe.workers.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-card__glow" aria-hidden="true"></div>
+              <figure class="portal-card__cover portal-card__cover--print-manual">
+                <img
+                  src="./assets/cover-print-manual.png"
+                  alt="プリントマニュアルの画面プレビュー"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="portal-card__content">
+                <div class="portal-card__top">
+                  <span class="portal-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M5.5 5.5C5.5 4.67 6.17 4 7 4H18.5V19.5H7C6.17 19.5 5.5 18.83 5.5 18V5.5Z" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M9 8.5H15.5M9 12H15.5M9 15.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="portal-card__tag">手順書・スキル確認</span>
+                </div>
+                <div class="portal-card__body">
+                  <h3 class="portal-card__title">プリントマニュアル</h3>
+                  <p class="portal-card__desc">
+                    印刷工程ごとの写真付きマニュアル確認や、スタッフの習得状況・スキルチェックを記録します。
+                  </p>
+                </div>
+                <div class="portal-card__foot">
+                  <span class="portal-card__host">asobe-silk-screen-manual.asobe.workers.dev</span>
+                  <span class="portal-card__arrow" aria-hidden="true">
+                    開く
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 02: asobe General -->
+      <section id="asobe-general" class="category-section" data-section="asobe-general">
+        <div class="container">
+          <header class="category-section__head reveal-item">
+            <div class="category-section__meta">
+              <span class="category-section__num">02</span>
+              <span class="category-section__en">asoBe Operations</span>
+              <span class="scene-divider__line" aria-hidden="true"></span>
+            </div>
+            <h2 class="category-section__title">asobe総合</h2>
+            <p class="category-section__desc">
+              森の循環のように、資材の流れと出荷を滞りなく。<br class="br-desktop" />
+              日々の在庫確認から封入・納品管理までを一元的にサポートします。
+            </p>
+          </header>
+
+          <div class="card-grid card-grid--two">
+            <a
+              class="portal-card portal-card--forest reveal-item"
+              href="https://asobe-inventory-site.asobe.workers.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-card__glow" aria-hidden="true"></div>
+              <figure class="portal-card__cover portal-card__cover--inventory">
+                <img
+                  src="./assets/cover-inventory.png"
+                  alt="在庫管理の画面プレビュー"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="portal-card__content">
+                <div class="portal-card__top">
+                  <span class="portal-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M4.5 8.2L12 4.2L19.5 8.2V15.8L12 19.8L4.5 15.8V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      <path d="M4.5 8.2L12 12.2L19.5 8.2M12 12.2V19.8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="portal-card__tag">日次在庫・不足連絡</span>
+                </div>
+                <div class="portal-card__body">
+                  <h3 class="portal-card__title">在庫管理</h3>
+                  <p class="portal-card__desc">
+                    シルク・各拠点の資材やボディの現在庫を記録し、不足申請や印刷用の在庫一覧 PDF 出力を行います。
+                  </p>
+                </div>
+                <div class="portal-card__foot">
+                  <span class="portal-card__host">asobe-inventory-site.asobe.workers.dev</span>
+                  <span class="portal-card__arrow" aria-hidden="true">
+                    開く
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <a
+              class="portal-card portal-card--forest reveal-item"
+              href="https://asobe-packing-delivery.asobe.workers.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-card__glow" aria-hidden="true"></div>
+              <figure class="portal-card__cover portal-card__cover--packing">
+                <img
+                  src="./assets/cover-packing.png"
+                  alt="封入・納品管理の画面プレビュー"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="portal-card__content">
+                <div class="portal-card__top">
+                  <span class="portal-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M3.5 7.5H14.5V16.5H3.5V7.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      <path d="M14.5 10.5H18.2L20.5 13V16.5H14.5V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      <circle cx="7.5" cy="17.5" r="1.8" stroke="currentColor" stroke-width="1.5" />
+                      <circle cx="17.2" cy="17.5" r="1.8" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                  </span>
+                  <span class="portal-card__tag">封入・検品・納品</span>
+                </div>
+                <div class="portal-card__body">
+                  <h3 class="portal-card__title">封入・納品管理</h3>
+                  <p class="portal-card__desc">
+                    封入作業の進捗確認、数量チェック、納品スケジュールの管理をチームで共有します。
+                  </p>
+                </div>
+                <div class="portal-card__foot">
+                  <span class="portal-card__host">asobe-packing-delivery.asobe.workers.dev</span>
+                  <span class="portal-card__arrow" aria-hidden="true">
+                    開く
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 03: Cleaning -->
+      <section id="cleaning" class="category-section category-section--last" data-section="cleaning">
+        <div class="container">
+          <header class="category-section__head reveal-item">
+            <div class="category-section__meta">
+              <span class="category-section__num">03</span>
+              <span class="category-section__en">Cleaning &amp; Quality</span>
+              <span class="scene-divider__line" aria-hidden="true"></span>
+            </div>
+            <h2 class="category-section__title">清掃</h2>
+            <p class="category-section__desc">
+              澄み切った湖面のように、細部まで曇りのない仕上がりへ。<br class="br-desktop" />
+              客室・施設の清掃確認と見落とし防止を支えます。
+            </p>
+          </header>
+
+          <div class="card-grid card-grid--featured">
+            <a
+              class="portal-card portal-card--lake portal-card--wide reveal-item"
+              href="https://kiiya-cleaning-checker.asobe.workers.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-card__glow" aria-hidden="true"></div>
+              <figure class="portal-card__cover portal-card__cover--kiiya">
+                <img
+                  src="./assets/cover-kiiya.png"
+                  alt="KIIYA 見落としチェッカーの画面プレビュー"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="portal-card__content">
+                <div class="portal-card__top">
+                  <span class="portal-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3.5L13.9 8.7L19.1 10.6L13.9 12.5L12 17.7L10.1 12.5L4.9 10.6L10.1 8.7L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      <path d="M18.2 15.5L19 17.5L21 18.3L19 19.1L18.2 21.1L17.4 19.1L15.4 18.3L17.4 17.5L18.2 15.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="portal-card__tag">清掃点検・見落とし防止</span>
+                </div>
+                <div class="portal-card__body">
+                  <h3 class="portal-card__title">KIIYA 見落としチェッカー</h3>
+                  <p class="portal-card__desc">
+                    KIIYA の清掃手順に沿ったチェック項目・写真確認を通じて、見落としのない丁寧な仕上がりをサポートします。
+                  </p>
+                </div>
+                <div class="portal-card__foot">
+                  <span class="portal-card__host">kiiya-cleaning-checker.asobe.workers.dev</span>
+                  <span class="portal-card__arrow" aria-hidden="true">
+                    開く
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <p class="site-footer__logo">asoBe Portal</p>
+          <p class="site-footer__note">各業務サイトは Google アカウント認証でご利用いただけます。</p>
+        </div>
+        <div class="site-footer__links">
+          <a href="https://asobe-print-order.asobe.workers.dev" target="_blank" rel="noopener noreferrer">プリントオーダー</a>
+          <a href="https://asobe-silk-screen-manual.asobe.workers.dev" target="_blank" rel="noopener noreferrer">プリントマニュアル</a>
+          <a href="https://asobe-inventory-site.asobe.workers.dev" target="_blank" rel="noopener noreferrer">在庫管理</a>
+          <a href="https://asobe-packing-delivery.asobe.workers.dev" target="_blank" rel="noopener noreferrer">封入・納品管理</a>
+          <a href="https://kiiya-cleaning-checker.asobe.workers.dev" target="_blank" rel="noopener noreferrer">KIIYA 見落としチェッカー</a>
+        </div>
+        <div class="site-footer__bottom">
+          <span>&copy; asoBe</span>
+          <a href="#top" class="back-to-top">トップへ戻る &uarr;</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

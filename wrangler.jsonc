@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "asobe-portal",
+  "compatibility_date": "2026-05-15",
+  "assets": {
+    "directory": "./public"
+  }
+}

@@ -1,0 +1,1149 @@
+/* ==========================================================================
+   asoBe Portal — Static Nature Portal with CSS Scroll-Driven Animations
+   ========================================================================== */
+
+:root {
+  --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-display: "Cormorant Garamond", "Shippori Mincho", serif;
+
+  --text-main: #f6f8f5;
+  --text-muted: rgba(235, 242, 236, 0.78);
+  --text-subtle: rgba(220, 232, 224, 0.6);
+
+  --glass-bg: rgba(13, 23, 19, 0.54);
+  --glass-bg-hover: rgba(18, 33, 27, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-hover: rgba(227, 244, 224, 0.44);
+
+  --accent-dawn: #e7c896;
+  --accent-forest: #9cd4a9;
+  --accent-lake: #9fd0ea;
+
+  --header-height: 72px;
+  --scroll: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0b1411;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  line-height: 1.75;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Nature Stage: Fixed 3-Scene Parallax & Crossfade Backdrop
+   ========================================================================== */
+
+.nature-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #0b1411;
+  pointer-events: none;
+}
+
+.bg-layer {
+  position: absolute;
+  inset: -8% -4%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0) scale(1.06);
+}
+
+.bg-layer--morning {
+  background-image: url("./assets/nature-morning.jpg");
+  opacity: 1;
+}
+
+.bg-layer--forest {
+  background-image: url("./assets/nature-forest.jpg");
+  opacity: 0;
+}
+
+.bg-layer--lake {
+  background-image: url("./assets/nature-lake.jpg");
+  opacity: 0;
+}
+
+/* Atmospheric light & readability veils */
+.sunbeam-veil {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 55% 42% at 24% 18%, rgba(255, 232, 184, 0.24), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 78% 66%, rgba(164, 224, 188, 0.16), transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  will-change: transform, opacity;
+}
+
+.mist-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 15, 12, 0.58) 0%,
+      rgba(8, 16, 13, 0.44) 36%,
+      rgba(8, 16, 15, 0.56) 72%,
+      rgba(6, 12, 13, 0.76) 100%
+    );
+}
+
+.vignette-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(7, 15, 12, 0.14) 30%, rgba(5, 11, 10, 0.62) 100%);
+}
+
+/* ==========================================================================
+   Header & Scroll Progress Bar
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: var(--header-height);
+  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header__inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  letter-spacing: 0.04em;
+}
+
+.brand__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--accent-forest);
+  backdrop-filter: blur(8px);
+}
+
+.brand__mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand__text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.brand__text strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.brand__text small {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav__link {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: rgba(244, 248, 244, 0.88);
+  text-shadow: 0 2px 10px rgba(4, 10, 8, 0.65);
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-active {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent-dawn), var(--accent-forest), var(--accent-lake));
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   Right Floating Scene Rail
+   ========================================================================== */
+
+.scene-rail {
+  position: fixed;
+  right: clamp(14px, 2.5vw, 30px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.scene-rail__dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.scene-rail__dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scene-rail__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+}
+
+.scene-rail__dot:hover .scene-rail__label,
+.scene-rail__dot:focus-visible .scene-rail__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (min-width: 1440px) {
+  .scene-rail__dot.is-active .scene-rail__label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.scene-rail__dot.is-active::after {
+  background: #ffffff;
+  transform: scale(1.45);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + 48px) clamp(20px, 4vw, 40px) 76px;
+  display: grid;
+  place-items: center;
+}
+
+.hero__inner {
+  max-width: 860px;
+  width: 100%;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.hero__eyebrow {
+  margin: 0 0 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: #f4dcb2;
+  text-shadow: 0 2px 14px rgba(4, 10, 8, 0.72);
+  text-transform: uppercase;
+}
+
+.hero__eyebrow-line {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-dawn));
+}
+
+.hero__title {
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 5.4vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.06em;
+  text-shadow: 0 8px 36px rgba(5, 12, 10, 0.45);
+}
+
+.hero__lead {
+  margin: 0 auto 42px;
+  max-width: 600px;
+  font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+  color: var(--text-muted);
+  text-shadow: 0 2px 16px rgba(5, 12, 10, 0.55);
+}
+
+.hero__quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(12, 22, 18, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.quick-pill:hover {
+  transform: translateY(-3px);
+  background: rgba(20, 36, 29, 0.68);
+  border-color: rgba(255, 255, 255, 0.44);
+}
+
+.quick-pill__index {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--accent-dawn);
+  letter-spacing: 0.1em;
+}
+
+.quick-pill__name {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.quick-pill__count {
+  font-size: 0.74rem;
+  color: var(--text-subtle);
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.scroll-cue__text {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.scroll-cue__line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), transparent);
+  animation: gentle-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.75);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Category Sections & Glass Cards
+   ========================================================================== */
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+
+.category-section {
+  min-height: 88svh;
+  padding: clamp(88px, 12vh, 140px) 0;
+  display: flex;
+  align-items: center;
+  scroll-margin-top: 24px;
+}
+
+.category-section--last {
+  min-height: 78svh;
+}
+
+.category-section__head {
+  margin-bottom: clamp(32px, 5vw, 52px);
+}
+
+.category-section__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.category-section__num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-dawn);
+}
+
+#asobe-general .category-section__num {
+  color: var(--accent-forest);
+}
+
+#cleaning .category-section__num {
+  color: var(--accent-lake);
+}
+
+.category-section__en {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.scene-divider__line {
+  flex: 1;
+  max-width: 240px;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent);
+}
+
+.category-section__title {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-shadow: 0 6px 26px rgba(4, 11, 9, 0.5);
+}
+
+.category-section__desc {
+  margin: 0;
+  max-width: 560px;
+  color: rgba(242, 247, 243, 0.9);
+  font-size: 0.96rem;
+  text-shadow: 0 2px 16px rgba(4, 11, 9, 0.78);
+}
+
+.card-grid {
+  display: grid;
+  gap: clamp(18px, 2.6vw, 28px);
+}
+
+.card-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card-grid--featured {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.portal-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  box-shadow: 0 24px 52px rgba(3, 10, 8, 0.34);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.38s ease;
+}
+
+.portal-card--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.portal-card__cover {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: #f6f7f4;
+}
+
+.portal-card--wide .portal-card__cover {
+  aspect-ratio: auto;
+  min-height: 280px;
+  border-bottom: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.portal-card__cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 18, 15, 0) 68%, rgba(10, 18, 15, 0.16) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.portal-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portal-card:hover .portal-card__cover img,
+.portal-card:focus-visible .portal-card__cover img {
+  transform: scale(1.035);
+}
+
+/* Tailored framing for each site screenshot so key headings/UI never clip */
+.portal-card__cover--print-order {
+  background: #ffffff;
+  padding: 14px;
+}
+
+.portal-card__cover--print-order img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.portal-card__cover--print-manual {
+  background: #f6f7f2;
+  padding: 6px;
+}
+
+.portal-card__cover--print-manual img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.portal-card__cover--inventory {
+  background: #fdfbf4;
+  padding: 6px;
+}
+
+.portal-card__cover--inventory img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.portal-card__cover--packing {
+  background: #f8faf9;
+}
+
+.portal-card__cover--packing img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portal-card__cover--kiiya {
+  background: #f9f9f5;
+  padding: 12px;
+}
+
+.portal-card__cover--kiiya img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.portal-card__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(22px, 2.8vw, 30px);
+}
+
+.portal-card:hover,
+.portal-card:focus-visible {
+  transform: translateY(-7px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 30px 64px rgba(2, 9, 8, 0.48);
+  outline: none;
+}
+
+.portal-card__glow {
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  opacity: 0.22;
+  filter: blur(38px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.portal-card--dawn .portal-card__glow {
+  background: var(--accent-dawn);
+}
+
+.portal-card--forest .portal-card__glow {
+  background: var(--accent-forest);
+}
+
+.portal-card--lake .portal-card__glow {
+  background: var(--accent-lake);
+}
+
+.portal-card:hover .portal-card__glow {
+  opacity: 0.38;
+  transform: scale(1.18);
+}
+
+.portal-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.portal-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.portal-card--dawn .portal-card__icon {
+  color: var(--accent-dawn);
+}
+
+.portal-card--forest .portal-card__icon {
+  color: var(--accent-forest);
+}
+
+.portal-card--lake .portal-card__icon {
+  color: var(--accent-lake);
+}
+
+.portal-card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.portal-card__tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.portal-card__title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.28rem, 2.2vw, 1.56rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.portal-card__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.portal-card__foot {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.portal-card__host {
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: transform 0.28s ease;
+}
+
+.portal-card__arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.portal-card:hover .portal-card__arrow {
+  transform: translate(3px, -2px);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding: 48px 0 56px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(6, 12, 13, 0.25), rgba(6, 12, 13, 0.72));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: 24px;
+}
+
+.site-footer__logo {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+}
+
+.site-footer__note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-subtle);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.site-footer__links a {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.site-footer__links a:hover {
+  color: #ffffff;
+}
+
+.site-footer__bottom {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+}
+
+.back-to-top {
+  color: var(--text-muted);
+}
+
+.back-to-top:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   PURE CSS SCROLL-DRIVEN ANIMATIONS (Chrome / Edge / Safari 26+)
+   ========================================================================== */
+
+@supports (animation-timeline: scroll()) and (animation-timeline: view()) {
+  @keyframes scroll-progress-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes header-frost {
+    from {
+      background-color: rgba(9, 17, 14, 0);
+      border-bottom-color: rgba(255, 255, 255, 0);
+      backdrop-filter: blur(0px);
+    }
+    to {
+      background-color: rgba(9, 17, 14, 0.62);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+    }
+  }
+
+  @keyframes hero-drift-out {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      opacity: 0.08;
+      transform: translate3d(0, -64px, 0) scale(0.96);
+    }
+  }
+
+  @keyframes bg-morning-scroll {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0%, 0) scale(1.06);
+    }
+    38% {
+      opacity: 0.92;
+      transform: translate3d(0, -2.5%, 0) scale(1.1);
+    }
+    55% {
+      opacity: 0;
+      transform: translate3d(0, -4.5%, 0) scale(1.13);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -6%, 0) scale(1.14);
+    }
+  }
+
+  @keyframes bg-forest-scroll {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 3.5%, 0) scale(1.08);
+    }
+    28% {
+      opacity: 0.18;
+      transform: translate3d(0, 2%, 0) scale(1.07);
+    }
+    50% {
+      opacity: 1;
+      transform: translate3d(0, 0%, 0) scale(1.05);
+    }
+    70% {
+      opacity: 0.9;
+      transform: translate3d(0, -2%, 0) scale(1.09);
+    }
+    86% {
+      opacity: 0;
+      transform: translate3d(0, -4%, 0) scale(1.12);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -5%, 0) scale(1.12);
+    }
+  }
+
+  @keyframes bg-lake-scroll {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 4%, 0) scale(1.1);
+    }
+    62% {
+      opacity: 0;
+      transform: translate3d(0, 3%, 0) scale(1.09);
+    }
+    82% {
+      opacity: 1;
+      transform: translate3d(0, 0%, 0) scale(1.05);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, -2.5%, 0) scale(1.02);
+    }
+  }
+
+  @keyframes sunbeam-drift {
+    from {
+      transform: translate3d(-4%, -2%, 0) rotate(-3deg);
+    }
+    to {
+      transform: translate3d(5%, 4%, 0) rotate(4deg);
+    }
+  }
+
+  @keyframes view-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 46px, 0) scale(0.96);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0px);
+    }
+  }
+
+  @keyframes divider-expand {
+    from {
+      transform: scaleX(0);
+      opacity: 0.2;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+
+  .scroll-progress {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .site-header {
+    animation: header-frost linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 140px;
+  }
+
+  .hero__inner {
+    animation: hero-drift-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 70vh;
+  }
+
+  .bg-layer--morning {
+    animation: bg-morning-scroll linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .bg-layer--forest {
+    animation: bg-forest-scroll linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .bg-layer--lake {
+    animation: bg-lake-scroll linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .sunbeam-veil {
+    animation: sunbeam-drift linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .reveal-item {
+    animation: view-rise cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 32%;
+  }
+
+  .scene-divider__line {
+    animation: divider-expand ease-out both;
+    animation-timeline: view();
+    animation-range: entry 6% cover 36%;
+  }
+}
+
+/* ==========================================================================
+   Fallback Driven by --scroll / IntersectionObserver (non-SDA browsers)
+   ========================================================================== */
+
+html[data-scroll-fallback="true"] .scroll-progress {
+  transform: scaleX(var(--scroll));
+}
+
+html[data-scroll-fallback="true"] .site-header.is-scrolled {
+  background-color: rgba(9, 17, 14, 0.65);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html[data-scroll-fallback="true"] .bg-layer--morning {
+  opacity: clamp(0, calc(1 - (var(--scroll) - 0.28) * 3.8), 1);
+  transform: translate3d(0, calc(var(--scroll) * -5%), 0) scale(calc(1.06 + var(--scroll) * 0.08));
+}
+
+html[data-scroll-fallback="true"] .bg-layer--forest {
+  opacity: clamp(0, min(calc((var(--scroll) - 0.24) * 3.8), calc(1 - (var(--scroll) - 0.66) * 4.5)), 1);
+  transform: translate3d(0, calc((0.5 - var(--scroll)) * 5%), 0) scale(1.07);
+}
+
+html[data-scroll-fallback="true"] .bg-layer--lake {
+  opacity: clamp(0, calc((var(--scroll) - 0.62) * 4.2), 1);
+  transform: translate3d(0, calc((1 - var(--scroll)) * 4%), 0) scale(calc(1.09 - var(--scroll) * 0.06));
+}
+
+html[data-scroll-fallback="true"] .reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-scroll-fallback="true"] .reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .card-grid--two {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-card--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-card--wide .portal-card__cover {
+    aspect-ratio: 16 / 9;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .scene-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header__inner {
+    gap: 10px;
+  }
+
+  .brand__text small {
+    display: none;
+  }
+
+  .site-nav {
+    gap: 2px;
+  }
+
+  .site-nav__link {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .br-desktop {
+    display: none;
+  }
+
+  .quick-pill {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .category-section {
+    min-height: auto;
+    padding: 76px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
