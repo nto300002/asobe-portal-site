@@ -610,6 +610,15 @@ a {
   object-position: center;
 }
 
+.portal-card__cover--store-print {
+  background: #242c44;
+}
+
+.portal-card__cover--store-print img {
+  object-fit: cover;
+  object-position: center top;
+}
+
 .portal-card__cover--inventory {
   background: #fdfbf4;
   padding: 6px;

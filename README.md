@@ -1,6 +1,6 @@
 # asoBe Portal — 業務ポータル
 
-asoBe の業務アプリケーション 6 サイトをカテゴリ別にまとめた、**認証・API・DB を持たない純粋な静的リンク集ポータル**です。
+asoBe の業務アプリケーション 7 サイトをカテゴリ別にまとめた、**認証・API・DB を持たない純粋な静的リンク集ポータル**です。
 
 - **本番 URL**: https://asobe-portal.asobe.workers.dev
 - **移行計画正本**: [asobe-cloudflare-migration-plan](https://github.com/nto300002/asobe-cloudflare-migration-plan)
@@ -9,12 +9,13 @@ asoBe の業務アプリケーション 6 サイトをカテゴリ別にまと�
 
 ## 1. サイトの内容・掲載アプリ一覧
 
-トップヒーローのカテゴリピル、上部固定ナビゲーション、右側ドットナビゲーション、およびフッターから 3 カテゴリ・全 6 つの業務サイトへ遷移できます（各リンクは `target="_blank" rel="noopener noreferrer"` で新規タブ起動）。
+トップヒーローのカテゴリピル、上部固定ナビゲーション、右側ドットナビゲーション、およびフッターから 3 カテゴリ・全 7 つの業務サイトへ遷移できます（各リンクは `target="_blank" rel="noopener noreferrer"` で新規タブ起動）。
 
 | カテゴリ | サイト名 | 概要 | 移行先 URL | ソースリポジトリ |
 | --- | --- | --- | --- | --- |
 | **01 シルクスクリーン** | プリントオーダー | 案件のオーダー登録、見積単価・ボディ設定、作業時間の計測・制作実績管理 | https://asobe-print-order.asobe.workers.dev | [asobe-print-order-20261012](https://github.com/nto300002/asobe-print-order-20261012) |
 | **01 シルクスクリーン** | プリントマニュアル | 印刷工程ごとの写真付きマニュアル確認、スタッフの習得状況・スキルチェック記録 | https://asobe-silk-screen-manual.asobe.workers.dev | [asobe-silk-screen-manual-site](https://github.com/nto300002/asobe-silk-screen-manual-site) |
+| **01 シルクスクリーン** | asoBe STORE オリジナルプリント | シルクスクリーン・DTF プリントの料金目安、オーダーの流れ、プリント種類・入稿データ案内 | https://asobe-store-print.asobe.workers.dev | [asobe-store-print](https://github.com/nto300002/asobe-store-print) |
 | **02 asobe総合** | 在庫管理 | シルク・各拠点の資材やボディの現在庫記録、不足申請、印刷用在庫一覧 PDF 出力 | https://asobe-inventory-site.asobe.workers.dev | [asobe-inventory-site](https://github.com/nto300002/asobe-inventory-site) |
 | **02 asobe総合** | 封入・納品管理 | 封入作業の進捗確認、数量チェック、納品スケジュールのチーム共有 | https://asobe-packing-delivery.asobe.workers.dev | [asobe-packing-delivery-site](https://github.com/nto300002/asobe-packing-delivery-site) |
 | **02 asobe総合** | 上土出席体調管理 | 上土拠点の通所予定と毎日の体調を記録・確認し、スタッフ間で共有 | https://uedo-attendance-health.asobe.workers.dev/ | [uedo-attendance-health](https://github.com/nto300002/uedo-attendance-health) |
