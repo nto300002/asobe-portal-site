@@ -619,6 +619,15 @@ a {
   object-position: center top;
 }
 
+.portal-card__cover--silkscreen-sim {
+  background: #1e2534;
+}
+
+.portal-card__cover--silkscreen-sim img {
+  object-fit: cover;
+  object-position: center;
+}
+
 .portal-card__cover--inventory {
   background: #fdfbf4;
   padding: 6px;
